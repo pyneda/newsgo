@@ -48,7 +48,7 @@ func TestClientGet(t *testing.T) {
 			t.Error("User-Agent header should be set")
 		}
 		w.Header().Set("Content-Type", "text/html")
-		w.Write([]byte("<html><body><h1>Test Page</h1></body></html>"))
+		_, _ = w.Write([]byte("<html><body><h1>Test Page</h1></body></html>"))
 	}))
 	defer server.Close()
 
@@ -89,7 +89,7 @@ func TestClientGetHTTPError(t *testing.T) {
 func TestClientGetAllowHTTPError(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNotFound)
-		w.Write([]byte("Not Found"))
+		_, _ = w.Write([]byte("Not Found"))
 	}))
 	defer server.Close()
 
@@ -106,7 +106,7 @@ func TestClientGetAllowHTTPError(t *testing.T) {
 
 func TestClientGetWithRedirect(t *testing.T) {
 	finalHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("<html><body>Final Page</body></html>"))
+		_, _ = w.Write([]byte("<html><body>Final Page</body></html>"))
 	})
 
 	finalServer := httptest.NewServer(finalHandler)
@@ -132,14 +132,14 @@ func TestClientGetWithRedirect(t *testing.T) {
 
 func TestClientGetWithMetaRefresh(t *testing.T) {
 	finalHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("<html><body>Final Page</body></html>"))
+		_, _ = w.Write([]byte("<html><body>Final Page</body></html>"))
 	})
 
 	finalServer := httptest.NewServer(finalHandler)
 	defer finalServer.Close()
 
 	metaRefreshHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(`<html><head><meta http-equiv="refresh" content="0;url=` + finalServer.URL + `"></head></html>`))
+		_, _ = w.Write([]byte(`<html><head><meta http-equiv="refresh" content="0;url=` + finalServer.URL + `"></head></html>`))
 	})
 
 	metaServer := httptest.NewServer(metaRefreshHandler)
@@ -161,7 +161,7 @@ func TestClientGetWithCustomHeaders(t *testing.T) {
 		if r.Header.Get("X-Custom-Header") != "CustomValue" {
 			t.Error("Custom header not sent")
 		}
-		w.Write([]byte("OK"))
+		_, _ = w.Write([]byte("OK"))
 	}))
 	defer server.Close()
 
@@ -181,7 +181,7 @@ func TestClientGetWithCookies(t *testing.T) {
 		if err != nil || cookie.Value != "abc123" {
 			t.Error("Cookie not sent correctly")
 		}
-		w.Write([]byte("OK"))
+		_, _ = w.Write([]byte("OK"))
 	}))
 	defer server.Close()
 

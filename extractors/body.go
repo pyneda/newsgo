@@ -373,7 +373,7 @@ func computeGravityScores(candidates []*goquery.Selection) []*goquery.Selection 
 			distFromEnd := float64(count - i)
 			if distFromEnd <= bottomNeg {
 				booster := bottomNeg - distFromEnd
-				boostScore = -math.Pow(booster, 2)
+				boostScore = -(booster * booster)
 				if math.Abs(boostScore) > defaultWeights.negativeThreshold {
 					boostScore = defaultWeights.negativeBoost
 				}

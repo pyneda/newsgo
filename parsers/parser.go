@@ -102,7 +102,9 @@ func OuterHTML(s *goquery.Selection) string {
 	}
 	node := s.Get(0)
 	var buf bytes.Buffer
-	html.Render(&buf, node)
+	if err := html.Render(&buf, node); err != nil {
+		return ""
+	}
 	return buf.String()
 }
 
